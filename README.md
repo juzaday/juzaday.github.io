@@ -5,7 +5,7 @@
 Open it at **https://juzaday.github.io** and, on iPhone, tap Share → Add to Home Screen.
 
 ## Sources
-- Arabic Uthmani text: The Noble Qur'an Encyclopedia (quranenc.com), via the quran-json project.
+- Arabic Uthmani text: Quran.com (Quran Foundation).
 - English: Saheeh International, via Tanzil (tanzil.net). Non-commercial use.
 - Malay: Abdullah Muhammad Basmeih, via Tanzil (tanzil.net). Non-commercial use.
 - Tafsir: Al-Mukhtasar in Interpreting the Noble Quran (Tafsir Center for Quranic Studies) and Tafsir Ibn Kathir (abridged English), via the Quranic Universal Library and the spa5k tafsir_api.
