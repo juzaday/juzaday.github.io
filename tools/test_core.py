@@ -1,0 +1,28 @@
+import asyncio
+from playwright.async_api import async_playwright
+async def main():
+    async with async_playwright() as p:
+        b=await p.chromium.launch()
+        pg=await b.new_page(viewport={"width":390,"height":844},device_scale_factor=2)
+        errs=[];pg.on("pageerror",lambda e:errs.append(str(e)));pg.on("console",lambda m:m.type=="error" and errs.append(m.text))
+        await pg.goto("http://localhost:8765/");await pg.wait_for_timeout(1500)
+        await pg.screenshot(path="shots/today.png",full_page=True)
+        await pg.click("[data-open='0']");await pg.wait_for_timeout(800)
+        await pg.screenshot(path="shots/recite.png")
+        await pg.click("#rBack");await pg.wait_for_timeout(300)
+        await pg.click("[data-open='3']");await pg.wait_for_timeout(800)
+        await pg.click("[data-mk]");await pg.wait_for_timeout(300)
+        await pg.screenshot(path="shots/understand.png")
+        await pg.click("[data-ik]");await pg.wait_for_timeout(800)
+        await pg.screenshot(path="shots/ik.png")
+        await pg.click("#shX");await pg.click("#rBack")
+        await pg.goto("http://localhost:8765/#threads");await pg.wait_for_timeout(500)
+        await pg.click("[data-th='musa'][data-pi='4']");await pg.wait_for_timeout(800)
+        n=await pg.locator(".vs").count();print("musa khidr verses",n)
+        await pg.screenshot(path="shots/thread.png")
+        await pg.click("#rBack")
+        await pg.goto("http://localhost:8765/#settings");await pg.wait_for_timeout(500)
+        await pg.screenshot(path="shots/settings.png",full_page=True)
+        print("errors",errs)
+        await b.close()
+asyncio.run(main())
